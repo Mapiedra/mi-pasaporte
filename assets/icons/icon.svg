@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#1f6f78"/>
+  <!-- pasaporte -->
+  <rect x="126" y="92" width="260" height="336" rx="30" fill="#8e3346"/>
+  <rect x="126" y="92" width="28" height="336" rx="14" fill="#7a2a3b"/>
+  <!-- globo -->
+  <circle cx="270" cy="232" r="78" fill="none" stroke="#f2c14e" stroke-width="16"/>
+  <ellipse cx="270" cy="232" rx="34" ry="78" fill="none" stroke="#f2c14e" stroke-width="12"/>
+  <path d="M192 232h156M204 192h132M204 272h132" stroke="#f2c14e" stroke-width="12" stroke-linecap="round"/>
+  <!-- texto -->
+  <rect x="200" y="346" width="140" height="18" rx="9" fill="#f2c14e"/>
+  <!-- banderita -->
+  <path d="M360 66v120" stroke="#23313e" stroke-width="12" stroke-linecap="round"/>
+  <path d="M366 70h92l-20 30 20 30h-92z" fill="#f4f1ea"/>
+  <path d="M366 70h92l-20 30 20 30h-92z" fill="none" stroke="#23313e" stroke-width="6" stroke-linejoin="round"/>
+</svg>

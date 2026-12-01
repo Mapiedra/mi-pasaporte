@@ -1,0 +1,13 @@
+{
+  "name": "mi-pasaporte",
+  "private": true,
+  "type": "module",
+  "description": "Mi Pasaporte: juegos con las banderas del mundo y voz en español",
+  "scripts": {
+    "data": "node scripts/build-data.mjs",
+    "start": "npx --yes http-server -p 5174 -c-1 ."
+  },
+  "devDependencies": {
+    "sharp": "^0.33.5"
+  }
+}

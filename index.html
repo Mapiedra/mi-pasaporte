@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <title>Mi Pasaporte · Banderas del mundo</title>
+  <meta name="description" content="Juegos con las banderas de todos los países del mundo y voz en español: adivina el país, escucha y toca, ¿de qué continente es?, puzles, parejas y escribir el nombre. Por continentes y niveles, de fácil a experto. Pensada para niños con autismo. Gratis, sin anuncios y funciona sin conexión.">
+  <meta name="keywords" content="banderas del mundo, banderas, países, continentes, geografía, juego educativo, autismo, TEA, niños, español">
+  <meta name="application-name" content="Mi Pasaporte">
+  <meta name="robots" content="index, follow">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="canonical" href="https://mapiedra.github.io/mi-pasaporte/">
+
+  <!-- Colores de la barra del navegador -->
+  <meta name="theme-color" content="#1F6F78">
+  <meta name="color-scheme" content="light">
+
+  <!-- App instalable (PWA) -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Mi Pasaporte">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="msapplication-TileColor" content="#1F6F78">
+  <meta name="msapplication-TileImage" content="assets/icons/icon-192.png">
+
+  <!-- Iconos -->
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/icons/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="assets/icons/favicon-16.png" type="image/png" sizes="16x16">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" sizes="180x180">
+
+  <!-- Al compartir el enlace (WhatsApp, Telegram, redes…) -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:site_name" content="Mi Pasaporte">
+  <meta property="og:title" content="Mi Pasaporte 🌍 Banderas del mundo">
+  <meta property="og:description" content="Juegos con las banderas de todos los países, con voz en español. Por continentes y niveles. Gratis y sin anuncios.">
+  <meta property="og:url" content="https://mapiedra.github.io/mi-pasaporte/">
+  <meta property="og:image" content="https://mapiedra.github.io/mi-pasaporte/assets/social.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Mi Pasaporte: banderas de España, Japón, Brasil y otros países">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Mi Pasaporte 🌍 Banderas del mundo">
+  <meta name="twitter:description" content="Juegos con las banderas de todos los países, con voz en español.">
+  <meta name="twitter:image" content="https://mapiedra.github.io/mi-pasaporte/assets/social.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Mi Pasaporte",
+    "url": "https://mapiedra.github.io/mi-pasaporte/",
+    "image": "https://mapiedra.github.io/mi-pasaporte/assets/social.png",
+    "description": "Juegos con las banderas de todos los países del mundo y voz en español, por continentes y niveles. Pensada para niños con autismo.",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Android, iOS, Windows, macOS",
+    "inLanguage": "es",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" }
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a id="home" class="icon-btn" href="#/" aria-label="Volver a casa" hidden>🏠</a>
+    <h1 id="title">Mi Pasaporte</h1>
+    <button id="repeat" class="icon-btn" type="button" aria-label="Repetir" hidden>🔊</button>
+    <button id="gear" class="icon-btn gear" type="button" aria-label="Ajustes (mantener pulsado)" title="Mantén pulsado para abrir los ajustes">⚙️</button>
+  </header>
+
+  <main id="view" class="view" tabindex="-1"></main>
+
+  <div id="start" class="start-overlay">
+    <div class="start-card">
+      <div class="start-car" aria-hidden="true">✈️</div>
+      <h2>Mi Pasaporte</h2>
+      <button id="go" class="btn btn-primary btn-huge" type="button">¡Vamos!</button>
+    </div>
+  </div>
+
+  <noscript>Esta aplicación necesita JavaScript.</noscript>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
