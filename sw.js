@@ -1,6 +1,6 @@
 // Service worker: guarda toda la app para que funcione sin conexión.
 // Al cambiar cualquier archivo, sube VERSION para que se actualice en los dispositivos.
-const VERSION = 'v1';
+const VERSION = 'v2';
 const CACHE = `mi-pasaporte-${VERSION}`;
 
 const CORE = [
@@ -8,8 +8,8 @@ const CORE = [
   'js/app.js', 'js/countries.js', 'js/pool.js', 'js/storage.js', 'js/speech.js', 'js/sounds.js', 'js/ui.js',
   'js/games/quiz.js', 'js/games/listen.js', 'js/games/puzzle.js', 'js/games/memory.js',
   'js/games/spell.js', 'js/games/continent.js', 'js/games/passport.js',
-  'assets/icons/icon.svg', 'assets/icons/icon-192.png', 'assets/icons/icon-512.png',
-  'assets/icons/maskable-512.png', 'assets/icons/apple-touch-icon.png',
+  'assets/icons/icon.svg', 'assets/icons/icon-96.png', 'assets/icons/icon-192.png', 'assets/icons/icon-512.png',
+  'assets/icons/maskable-192.png', 'assets/icons/maskable-512.png', 'assets/icons/apple-touch-icon.png',
   'assets/icons/favicon-16.png', 'assets/icons/favicon-32.png', 'favicon.ico',
 ];
 

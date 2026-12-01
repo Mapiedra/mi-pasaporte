@@ -42,6 +42,8 @@ await sharp(bg)
   ])
   .png({ compressionLevel: 9 })
   .toFile(p('assets/social.png'));
+// WhatsApp y otras apps prefieren un JPG ligero (sin transparencia, menos de 300 KB).
+await sharp(p('assets/social.png')).flatten({ background: '#ffffff' }).jpeg({ quality: 86, mozjpeg: true }).toFile(p('assets/social.jpg'));
 
 // ---------- Favicons ----------
 const pngAt = (size) => sharp(p('assets/icons/icon.svg'), { density: 300 }).resize(size, size).png().toBuffer();
