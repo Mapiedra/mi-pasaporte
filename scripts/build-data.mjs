@@ -1,12 +1,12 @@
 // Genera js/countries.js y descarga las banderas a assets/flags/.
-// Fuentes: data/countries-source.json (github.com/mledoze/countries, licencia ODbL)
+// Fuentes: source/countries-source.json (github.com/mledoze/countries, licencia ODbL)
 //          y las banderas SVG de flag-icons (github.com/lipis/flag-icons, licencia MIT).
 // Uso: node scripts/build-data.mjs [--no-flags]
 import { readFile, writeFile, mkdir, access } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 
 const root = new URL('../', import.meta.url);
-const src = JSON.parse(await readFile(new URL('data/countries-source.json', root), 'utf8'));
+const src = JSON.parse(await readFile(new URL('source/countries-source.json', root), 'utf8'));
 const FLAGS = 'https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/4x3/';
 
 // ---------- Nombres en español (correcciones a la fuente) ----------

@@ -11,7 +11,7 @@ const TINY_AREA = 0.6;  // países con menos superficie (grados²) se dibujan ta
 
 const root = new URL('../', import.meta.url);
 const topo = await (await fetch(SRC)).json();
-const source = JSON.parse(await readFile(new URL('data/countries-source.json', root), 'utf8'));
+const source = JSON.parse(await readFile(new URL('source/countries-source.json', root), 'utf8'));
 const { COUNTRIES } = await import(new URL('js/countries.js', root));
 
 // ---------- TopoJSON → arcos en grados ----------
