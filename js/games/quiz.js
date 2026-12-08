@@ -1,10 +1,11 @@
 // Juego 1 · ¿Qué país es?  Se ve una bandera y hay que elegir el país entre varios.
 import { settings } from '../storage.js';
 import { speak, sayItem } from '../speech.js';
-import { pool, distractors } from '../pool.js';
+import { pool, distractors, noun } from '../pool.js';
 import { el, flagImg, shuffle, roundQueue, progressBar, celebrate, tryAgain, nudge, roundEnd } from '../ui.js';
 
 const ROUND = 10;
+const question = () => `¿Qué ${noun()} es?`;
 
 export function mount(view, { scope, setRepeat }) {
   function start() {
@@ -54,15 +55,15 @@ export function mount(view, { scope, setRepeat }) {
       view.replaceChildren(
         progress.node,
         el('div.play', {}, el('div.layout.quiz-layout', { dataset: { n } },
-          el('p.prompt', {}, '¿Qué país es?'),
+          el('p.prompt', {}, question()),
           el('div.stage-box', {}, el('div.stage.pop-in', {}, flagImg(target))),
           el('div.options', {}, buttons))),
       );
       progress.set(i);
-      speak('¿Qué país es?');
+      speak(question());
     }
 
-    setRepeat(() => speak('¿Qué país es?'));
+    setRepeat(() => speak(question()));
     ask();
   }
   start();

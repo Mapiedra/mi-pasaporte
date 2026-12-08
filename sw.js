@@ -1,6 +1,6 @@
 // Service worker: guarda toda la app para que funcione sin conexión.
 // Al cambiar cualquier archivo, sube VERSION para que se actualice en los dispositivos.
-const VERSION = 'v3';
+const VERSION = 'v4';
 const CACHE = `mi-pasaporte-${VERSION}`;
 
 const CORE = [
@@ -20,7 +20,7 @@ self.addEventListener('install', (event) => {
     await cache.addAll(CORE);
     // Las banderas se leen de la lista de países, así no hay que mantener dos listas.
     const text = await (await fetch('js/countries.js')).text();
-    const flags = [...text.matchAll(/"code":"([a-z]+)"/g)].map((m) => `assets/flags/${m[1]}.svg`);
+    const flags = [...text.matchAll(/"code":"([a-z-]+)"(?:,"ext":"(\w+)")?/g)].map((m) => `assets/flags/${m[1]}.${m[2] || 'svg'}`);
     await cache.addAll(flags);
     await self.skipWaiting();
   })());

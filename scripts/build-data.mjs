@@ -106,6 +106,15 @@ const final = items.filter((x) => !x.missing && !(x.dup && x.terr));
 const codes = new Set(final.map((x) => x.code));
 for (const it of final) it.similar = it.similar.filter((c) => codes.has(c));
 
+// Comunidades y ciudades autónomas de España (scripts/build-spain.mjs). Solo salen en la zona «España».
+try {
+  const spain = JSON.parse(await readFile(new URL('source/spain.json', root), 'utf8'));
+  for (const s of spain) {
+    final.push({ code: s.code, ext: 'png', name: s.name, say: s.say, cont: 'europa', sub: s.zone, level: 1,
+      terr: false, ccaa: true, groups: ['esp'], similar: s.similar });
+  }
+} catch { /* sin comunidades */ }
+
 const out = `// Generado por scripts/build-data.mjs — no editar a mano.
 // Datos: mledoze/countries (ODbL). Banderas: flag-icons (MIT).
 export const COUNTRIES = ${JSON.stringify(final.map(({ dup, missing, ...x }) => x), null, 0).replace(/},{/g, '},\n  {')};

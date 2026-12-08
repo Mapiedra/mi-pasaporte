@@ -3,12 +3,13 @@ import { COUNTRIES } from '../countries.js';
 import { settings, totalStars } from '../storage.js';
 import { speak, sayItem } from '../speech.js';
 import { sfx } from '../sounds.js';
-import { CONTINENTS, contOf, region, LEVELS } from '../pool.js';
+import { CONTINENTS, contOf, region, LEVELS, REGIONS, whereIs } from '../pool.js';
 import { el, flagImg, fitGrid, onResize } from '../ui.js';
 import { loadWorld, createGlobe, viewForRegion } from '../globe.js';
 import { globeControls } from './where.js';
 
-const TABS = [...CONTINENTS, { id: 'terr', label: 'Territorios', icon: '🏝️', color: 'purple' }];
+const TABS = [...CONTINENTS, REGIONS.find((r) => r.id === 'espana'), { id: 'terr', label: 'Territorios', icon: '🏝️', color: 'purple' }];
+const inTab = (c, tab) => (tab === 'espana' ? !!c.ccaa : tab === 'terr' ? c.terr : !c.terr && !c.ccaa && c.cont === tab);
 const byCode = Object.fromEntries(COUNTRIES.map((c) => [c.code, c]));
 const STAMPED = '#8fd19e', TAB_SOFT = '#fbeccb';
 
@@ -33,7 +34,7 @@ export function mount(view, { scope, setRepeat }) {
       el('div.modal-card.pop-in', {},
         el('div.modal-flag', {}, flagImg(c)),
         el('h2', {}, c.name),
-        el('p.place', {}, `${cont.icon} ${cont.label} · ${c.sub}`),
+        el('p.place', {}, c.ccaa ? `🇪🇸 España · ${c.sub}` : `${cont.icon} ${cont.label} · ${c.sub}`),
         el('p.tags', {},
           c.groups.includes('es') ? el('span.tag', {}, '💬 Hablan español') : null,
           c.groups.includes('eu') ? el('span.tag', {}, '⭐ Unión Europea') : null,
@@ -45,8 +46,7 @@ export function mount(view, { scope, setRepeat }) {
           el('button.btn', { type: 'button', onclick: () => { close(); showOnGlobe(c.code); } }, '🌍 Ver en el globo'),
           el('button.btn', { type: 'button', onclick: close }, '✖ Cerrar'))));
     document.body.append(modal);
-    const cn = c.terr ? '' : ` está en ${cont.label}`;
-    speak(`${c.say}${cn}`, { interrupt: false });
+    speak(whereIs(c), { interrupt: false });
   }
   function close() { modal?.remove(); modal = null; }
 
@@ -61,7 +61,7 @@ export function mount(view, { scope, setRepeat }) {
   function colorOf(code) {
     if (stars[code]) return STAMPED;
     const c = byCode[code];
-    if (c && (tab === 'terr' ? c.terr : c.cont === tab)) return TAB_SOFT;
+    if (c && inTab(c, tab)) return TAB_SOFT;
     return null;
   }
 
@@ -71,7 +71,7 @@ export function mount(view, { scope, setRepeat }) {
       onclick: () => {
         if (tab === t.id && !showGlobe) return;
         tab = t.id; sfx.pop(); speak(t.label); renderTabs();
-        if (showGlobe && globe) { const v = tabView(tab); globe.setColors(colorOf); globe.flyTo(v, { zoom: v.zoom }); } else renderList();
+        if (showGlobe && globe) { const v = tabView(tab); globe.setRegions(tab === 'espana'); globe.setColors(colorOf); globe.flyTo(v, { zoom: v.zoom }); } else renderList();
       },
     }, el('span', { 'aria-hidden': 'true' }, t.icon), el('span.tab-label', {}, t.label))),
     el('button.tab.view-toggle', {
@@ -82,7 +82,7 @@ export function mount(view, { scope, setRepeat }) {
 
   function renderList() {
     const list = COUNTRIES
-      .filter((c) => (tab === 'terr' ? c.terr : !c.terr && c.cont === tab))
+      .filter((c) => inTab(c, tab))
       .sort((a, b) => a.sub.localeCompare(b.sub, 'es') || a.name.localeCompare(b.name, 'es'));
     const grid = el('div.passport-grid', {}, list.map((c) => {
       const n = stars[c.code] || 0;
@@ -112,7 +112,7 @@ export function mount(view, { scope, setRepeat }) {
       globeControls(() => globe, (m) => { globe.setMode(m); globe.setView(tabView(tab)); })));
     const mode = settings.get('mapMode') || 'globe';
     globe = createGlobe(canvas, {
-      world, mode, calm: !!settings.get('calm'), view: tabView(tab), colorOf,
+      world, mode, calm: !!settings.get('calm'), view: tabView(tab), colorOf, regions: tab === 'espana',
       onTap: (code) => { if (code && byCode[code]) open(byCode[code]); },
     });
     offGlobe = onResize(box, (w, h) => globe.setSize(w, h));
@@ -128,9 +128,9 @@ export function mount(view, { scope, setRepeat }) {
   /** Desde la ficha: abre el globo y vuela hasta el país, que late un momento. */
   async function showOnGlobe(code) {
     const c = byCode[code];
-    tab = c.terr ? 'terr' : c.cont;
+    tab = c.ccaa ? 'espana' : c.terr ? 'terr' : c.cont;
     if (!showGlobe || !globe) await setGlobe(true);
-    else { renderTabs(); globe.setColors(colorOf); }
+    else { renderTabs(); globe.setRegions(tab === 'espana'); globe.setColors(colorOf); }
     if (!globe) return;
     globe.pulse(code);
     await globe.flyTo(code, { zoom: Math.min(globe.zoomFor(code), 5) });

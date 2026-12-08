@@ -4,7 +4,7 @@ import { settings } from '../storage.js';
 import { speak } from '../speech.js';
 import { sfx } from '../sounds.js';
 import { el, shuffle, roundQueue, progressBar, celebrate, nudge, roundEnd, onResize, bestGrid, flagUrl } from '../ui.js';
-import { pool } from '../pool.js';
+import { pool, noun } from '../pool.js';
 
 const ROUND = 3;
 
@@ -57,7 +57,7 @@ export function mount(view, { scope, setRepeat }) {
       });
 
       const area = el('div.fit-area', {}, wrap);
-      view.replaceChildren(progress.node, el('div.play', {}, el('div.layout.stack', {}, el('p.prompt', {}, '¿Qué país será?'), area)));
+      view.replaceChildren(progress.node, el('div.play', {}, el('div.layout.stack', {}, el('p.prompt', {}, `¿Qué ${noun()} será?`), area)));
       progress.set(i);
 
       // Tablero y bandeja se reparten la pantalla: lado a lado en horizontal,
@@ -99,7 +99,7 @@ export function mount(view, { scope, setRepeat }) {
       };
       cleanupResize = scope.onDispose(onResize(area, layout));
 
-      const say = () => speak('¿Qué país será? Monta la bandera');
+      const say = () => speak(`¿Qué ${noun()} será? Monta la bandera`);
       setRepeat(say);
       say();
 

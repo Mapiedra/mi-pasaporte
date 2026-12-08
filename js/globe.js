@@ -16,6 +16,9 @@ export function loadWorld() {
         main: v.m || v.b, // recuadro del territorio principal
         center: v.c, // [lon, lat]
         tiny: !!v.t,
+        region: !!v.r, // comunidades de España: capa que va encima de los países
+        // Copias desplazadas de los contornos que cruzan los 180° (solo para el mapa plano y el toque)
+        wrapRings: (v.w || []).map((flat) => ({ n: flat.length / 2, deg: flat })),
         rings: v.p.map((flat) => {
           const n = flat.length / 2;
           const lon = new Float32Array(n), lat = new Float32Array(n), cosLat = new Float32Array(n), sinLat = new Float32Array(n);
@@ -39,7 +42,7 @@ function inside(country, lon, lat) {
   const [x0, y0, x1, y1] = country.bbox;
   if (lon < x0 || lon > x1 || lat < y0 || lat > y1) return false;
   let hit = false;
-  for (const r of country.rings) {
+  for (const r of country.wrapRings.length ? [...country.rings, ...country.wrapRings] : country.rings) {
     const p = r.deg;
     for (let i = 0, j = r.n - 1; i < r.n; j = i++) {
       const xi = p[2 * i], yi = p[2 * i + 1], xj = p[2 * j], yj = p[2 * j + 1];
@@ -66,6 +69,8 @@ export function createGlobe(canvas, opts) {
     w: 300, h: 300, dpr: 1,
   };
   let colorOf = opts.colorOf || (() => null);
+  let showRegions = !!opts.regions;
+  const live = (c) => showRegions || !c.region;
   const pins = []; // { code, img }
   let pulse = null; // { code, t0 }
   let anim = null; // vuelo en curso
@@ -124,7 +129,7 @@ export function createGlobe(canvas, opts) {
     const cx = state.w / 2, cy = state.h / 2;
     if (state.mode === 'map') {
       const s = mapScale();
-      for (const r of country.rings) {
+      for (const r of country.wrapRings.length ? [...country.rings, ...country.wrapRings] : country.rings) {
         const p = r.deg;
         ctx.moveTo(cx + (p[0] - state.lon) * s, cy - (p[1] - state.lat) * s);
         for (let i = 1; i < r.n; i++) ctx.lineTo(cx + (p[2 * i] - state.lon) * s, cy - (p[2 * i + 1] - state.lat) * s);
@@ -133,14 +138,35 @@ export function createGlobe(canvas, opts) {
       return;
     }
     const R = radius(), l0 = state.lon * D, p0 = state.lat * D, sp0 = Math.sin(p0), cp0 = Math.cos(p0);
+    // Ángulo más corto entre dos direcciones
+    const turn = (a, b) => { let d = b - a; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI; return d; };
     for (const r of country.rings) {
+      // Un contorno que queda entero en la cara oculta no se dibuja (si no, uno en las antípodas,
+      // como Nueva Zelanda vista desde España, daría la vuelta al borde y taparía todo).
+      let anyFront = false;
+      for (let i = 0; i < r.n; i++) {
+        if (sp0 * r.sinLat[i] + cp0 * r.cosLat[i] * Math.cos(r.lon[i] - l0) >= 0) { anyFront = true; break; }
+      }
+      if (!anyFront) continue;
+      let prevBack = false, prevAng = 0, firstBack = false, firstAng = 0;
       for (let i = 0; i < r.n; i++) {
         const dl = r.lon[i] - l0, cdl = Math.cos(dl), cl = r.cosLat[i], sl = r.sinLat[i];
         let x = R * cl * Math.sin(dl), y = R * (cp0 * sl - sp0 * cl * cdl);
-        // Cara oculta: el punto se pega al horizonte (el borde del globo)
-        if (sp0 * sl + cp0 * cl * cdl < 0) { const k = R / (Math.hypot(x, y) || 1); x *= k; y *= k; }
-        if (i === 0) ctx.moveTo(cx + x, cy - y); else ctx.lineTo(cx + x, cy - y);
+        const back = sp0 * sl + cp0 * cl * cdl < 0;
+        if (back) {
+          // Cara oculta: el punto se pega al horizonte y, entre dos puntos ocultos, se sigue
+          // la curva del borde del globo (una línea recta cruzaría la parte visible).
+          const k = R / (Math.hypot(x, y) || 1); x *= k; y *= k;
+          const ang = Math.atan2(-y, x);
+          if (i === 0) { ctx.moveTo(cx + x, cy - y); firstBack = true; firstAng = ang; }
+          else if (prevBack) { const d = turn(prevAng, ang); ctx.arc(cx, cy, R, prevAng, prevAng + d, d < 0); }
+          else ctx.lineTo(cx + x, cy - y);
+          prevAng = ang;
+        } else if (i === 0) ctx.moveTo(cx + x, cy - y);
+        else ctx.lineTo(cx + x, cy - y);
+        prevBack = back;
       }
+      if (prevBack && firstBack) { const d = turn(prevAng, firstAng); ctx.arc(cx, cy, R, prevAng, prevAng + d, d < 0); }
       ctx.closePath();
     }
   }
@@ -183,7 +209,7 @@ export function createGlobe(canvas, opts) {
     const pulseOn = pulse && Math.sin((now - pulse.t0) / 220) > 0;
     ctx.lineJoin = 'round';
     for (const c of world.list) {
-      if (!c.rings.length || !maybeVisible(c)) continue;
+      if (!c.rings.length || !live(c) || !maybeVisible(c)) continue;
       let fill = colorOf(c.code) || '#f3ecd8';
       if (pulse && pulse.code === c.code && pulseOn) fill = '#f2b84b';
       ctx.beginPath(); tracePath(c);
@@ -192,7 +218,7 @@ export function createGlobe(canvas, opts) {
     }
     // Países diminutos: un punto que se pueda tocar
     for (const c of world.list) {
-      if (!c.tiny) continue;
+      if (!c.tiny || !live(c)) continue;
       const p = project(c.center[0], c.center[1]);
       if (!p.visible || p.x < -10 || p.y < -10 || p.x > w + 10 || p.y > h + 10) continue;
       let fill = colorOf(c.code) || '#ffffff';
@@ -325,14 +351,15 @@ export function createGlobe(canvas, opts) {
     const ll = invert(x, y);
     // 1) País (polígono) bajo el dedo
     let land = null;
-    if (ll) for (const c of world.list) if (c.rings.length && inside(c, ll.lon, ll.lat)) { land = c; break; }
+    // De arriba abajo: primero la capa de regiones (va al final de la lista y se dibuja encima)
+    if (ll) for (let k = world.list.length - 1; k >= 0; k--) { const c = world.list[k]; if (c.rings.length && live(c) && inside(c, ll.lon, ll.lat)) { land = c; break; } }
     // 2) Puntos de países diminutos. Sobre tierra de otro país hay que tocar cerca del punto;
     //    en el mar (donde están las islas) el margen es generoso.
     // Sobre un país grande, el punto solo gana si se toca justo encima (si no, Italia «se convierte» en San Marino).
     const reach = land && !land.tiny ? 7 : 26;
     let best = null, bestD = reach;
     for (const c of world.list) {
-      if (!c.tiny) continue;
+      if (!c.tiny || !live(c)) continue;
       const p = project(c.center[0], c.center[1]);
       if (!p.visible) continue;
       const d = Math.hypot(p.x - x, p.y - y);
@@ -344,6 +371,7 @@ export function createGlobe(canvas, opts) {
     // 3) Países que en pantalla se ven muy pequeños: el centro más cercano a menos de 18 px
     bestD = 18;
     for (const c of world.list) {
+      if (!live(c)) continue;
       const a = project(c.bbox[0], c.bbox[1]), b = project(c.bbox[2], c.bbox[3]);
       if (Math.hypot(a.x - b.x, a.y - b.y) > 24) continue;
       const p = project(c.center[0], c.center[1]);
@@ -367,6 +395,7 @@ export function createGlobe(canvas, opts) {
     setView({ lon, lat, zoom }) { anim = null; Object.assign(state, { lon, lat, zoom }); clampView(); redraw(); },
     zoomBy(f) { api.flyTo(null, { zoom: state.zoom * f, dur: 250 }); },
     setColors(fn) { colorOf = fn; redraw(); },
+    setRegions(on) { showRegions = !!on; redraw(); },
     /** Vuela hasta un país (código), hasta una vista {lon, lat} o, con null, solo cambia el zoom. */
     flyTo(code, { zoom, dur = 750 } = {}) {
       return new Promise((resolve) => {
@@ -411,6 +440,17 @@ export function createGlobe(canvas, opts) {
     redraw,
     destroy() { if (raf) cancelAnimationFrame(raf); raf = 0; anim = null; velocity = null; pulse = null; },
   };
+  /** Pruebas: países cuyo dibujo cubre un punto (px CSS). Debe coincidir con pick() salvo en los bordes. */
+  api.drawnAt = (x, y) => {
+    const hits = [];
+    ctx.setTransform(state.dpr, 0, 0, state.dpr, 0, 0);
+    for (const c of world.list) {
+      if (!c.rings.length || !live(c) || !maybeVisible(c)) continue;
+      ctx.beginPath(); tracePath(c);
+      if (ctx.isPointInPath(x * state.dpr, y * state.dpr, 'evenodd')) hits.push(c.code);
+    }
+    return hits;
+  };
   canvas.globe = api; // acceso para pruebas desde la consola
   return api;
 }
@@ -418,7 +458,7 @@ export function createGlobe(canvas, opts) {
 /** Vista inicial según la zona elegida en el inicio. */
 export function viewForRegion(regionId, mode) {
   const V = {
-    world: [10, 20, 1, 1], europa: [15, 52, 3.4, 4.2], america: [-80, 8, 1.3, 1.6], asia: [90, 28, 1.6, 2],
+    world: [10, 20, 1, 1], espana: [-6.5, 35.8, 4, 8], europa: [15, 52, 3.4, 4.2], america: [-80, 8, 1.3, 1.6], asia: [90, 28, 1.6, 2],
     africa: [18, 2, 1.8, 2.4], oceania: [150, -18, 1.9, 2.4], es: [-45, 12, 1.15, 1.4], eu: [14, 50, 3.6, 4.4],
   }[regionId] || [10, 20, 1, 1];
   return { lon: V[0], lat: V[1], zoom: mode === 'globe' ? V[2] : V[3] };

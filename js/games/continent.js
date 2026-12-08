@@ -1,7 +1,7 @@
 // Juego 6 · ¿De dónde es?  Se ve una bandera y hay que decir de qué continente es.
 // Si se ha elegido un continente concreto, se pregunta de qué parte de ese continente.
 import { speak } from '../speech.js';
-import { pool, region, CONTINENTS, contOf } from '../pool.js';
+import { pool, region, CONTINENTS, whereIs } from '../pool.js';
 import { el, flagImg, roundQueue, progressBar, celebrate, tryAgain, nudge, roundEnd } from '../ui.js';
 
 const ROUND = 10;
@@ -16,7 +16,7 @@ export function mount(view, { scope, setRepeat }) {
       ? [...new Set(list.map((c) => c.sub))].sort((a, b) => a.localeCompare(b, 'es')).map((s) => ({ id: s, label: s, icon: r.icon }))
       : CONTINENTS;
     const key = bySub ? 'sub' : 'cont';
-    const question = bySub ? `¿De qué parte de ${r.label} es?` : '¿De qué continente es?';
+    const question = bySub ? `¿De qué parte de ${r.place || r.label} es?` : '¿De qué continente es?';
     const queue = roundQueue(ROUND, list);
     const won = [];
     const progress = progressBar(ROUND);
@@ -43,8 +43,7 @@ export function mount(view, { scope, setRepeat }) {
           buttons.forEach((x) => { if (x !== btn) x.classList.add('dim'); x.disabled = true; });
           won.push(target);
           progress.set(i + 1);
-          const where = bySub ? c.label : contOf(answer).label;
-          await celebrate(target, { text: `${target.say} está en ${where}` });
+          await celebrate(target, { text: target.ccaa ? whereIs(target) : `${target.say} está en ${c.label}` });
           await scope.wait(500);
           i++;
           ask();

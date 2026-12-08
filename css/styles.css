@@ -556,7 +556,7 @@ html.calm .pop-in { animation: none; }
 }
 
 /* Pasaporte: interruptor lista/globo y globo */
-.tabs.tabs-7 { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.tabs.tabs-7 { grid-template-columns: repeat(8, minmax(0, 1fr)); }
 .tab.view-toggle { background: var(--primary); color: #fff; }
 .passport-area.globe-mode { display: flex; align-items: stretch; place-items: stretch; }
 .passport-globe { flex: 1; min-height: 0; width: 100%; height: 100%; display: flex; flex-direction: column; gap: 10px; }
@@ -568,3 +568,8 @@ html.calm .pop-in { animation: none; }
   .globe-controls { gap: 6px; }
   .drag-flag { width: clamp(90px, 26cqw, 150px); }
 }
+
+/* Zona «España»: 9 opciones en el selector */
+.picker-grid[data-n="9"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 520px) { .picker-grid[data-n="9"] { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-height: 560px) { .picker-option { min-height: 64px; padding: 6px; } .picker-icon { font-size: 26px; } .picker-label { font-size: 17px; } .picker-hint { display: none; } }

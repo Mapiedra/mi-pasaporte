@@ -4,7 +4,7 @@ import { COUNTRIES } from '../countries.js';
 import { settings } from '../storage.js';
 import { speak } from '../speech.js';
 import { sfx } from '../sounds.js';
-import { pool, region, level, contOf } from '../pool.js';
+import { pool, region, level, whereIs, noun } from '../pool.js';
 import { el, flagImg, flagUrl, roundQueue, progressBar, celebrate, tryAgain, nudge, roundEnd, onResize } from '../ui.js';
 import { loadWorld, createGlobe, viewForRegion } from '../globe.js';
 
@@ -62,14 +62,14 @@ export function mount(view, { scope, setRepeat }) {
     const side = el('div.where-side', {},
       el('p.prompt', {}, '¿Dónde está?'),
       flagCard, nameEl,
-      el('p.where-hint.muted', {}, 'Arrastra la bandera o toca el país'),
+      el('p.where-hint.muted', {}, `Arrastra la bandera o toca ${noun() === 'país' ? 'el país' : 'la comunidad'}`),
       globeControls(() => globe, (m) => { globe.setMode(m); globe.setView(viewForRegion(region().id, m)); }));
     view.replaceChildren(progress.node, el('div.play', {}, el('div.layout.where-layout', {}, box, side)));
 
     const mode = settings.get('mapMode') || 'globe';
     globe = createGlobe(canvas, {
       world, mode, calm: !!settings.get('calm'), view: viewForRegion(region().id, mode),
-      colorOf, onTap: (code, pos) => check(code, pos),
+      colorOf, onTap: (code, pos) => check(code, pos), regions: region().id === 'espana',
     });
     scope.onDispose(() => globe.destroy());
     scope.onDispose(onResize(box, (w, h) => globe.setSize(w, h)));
@@ -78,7 +78,10 @@ export function mount(view, { scope, setRepeat }) {
       if (solved.has(code)) return COLORS.ok;
       if (code === wrongCode) return COLORS.wrong;
       // Nivel fácil: se resalta suavemente el continente del país buscado
-      if (target && level().id === 1 && byCode[code]?.cont === target.cont) return COLORS.hint;
+      if (target && level().id === 1) {
+        const c = byCode[code];
+        if (c && (target.ccaa ? c.ccaa && c.sub === target.sub : !c.ccaa && c.cont === target.cont)) return COLORS.hint;
+      }
       return null;
     }
 
@@ -153,8 +156,7 @@ export function mount(view, { scope, setRepeat }) {
         progress.set(i + 1);
         const m = settings.get('mapMode') || 'globe';
         globe.flyTo(code, { zoom: Math.max(globe.state.zoom, Math.min(globe.zoomFor(code), m === 'globe' ? 3 : 4)) });
-        const where = target.terr ? '' : ` está en ${contOf(target.cont).label}`;
-        await celebrate(target, { text: `${target.say}${where}` });
+        await celebrate(target, { text: whereIs(target) });
         await scope.wait(700);
         if (!scope.alive) return;
         i++;

@@ -23,7 +23,7 @@ export function el(tag, props = {}, ...children) {
   return node;
 }
 
-export const flagUrl = (c) => `assets/flags/${c.code}.svg`;
+export const flagUrl = (c) => `assets/flags/${c.code}.${c.ext || 'svg'}`;
 
 export function flagImg(c, cls = 'flag') {
   return el(`img.${cls}`, { src: flagUrl(c), alt: `Bandera de ${c.name}`, draggable: false });

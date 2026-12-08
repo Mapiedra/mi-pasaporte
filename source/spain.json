@@ -1,0 +1,196 @@
+[
+ {
+  "code": "es-an",
+  "ine": "01",
+  "name": "Andalucía",
+  "say": "Andalucía",
+  "zone": "Sur",
+  "similar": [
+   "es-ex",
+   "es-ce"
+  ]
+ },
+ {
+  "code": "es-ar",
+  "ine": "02",
+  "name": "Aragón",
+  "say": "Aragón",
+  "zone": "Este",
+  "similar": [
+   "es-ct",
+   "es-vc",
+   "es-ib"
+  ]
+ },
+ {
+  "code": "es-as",
+  "ine": "03",
+  "name": "Asturias",
+  "say": "Asturias",
+  "zone": "Norte",
+  "similar": []
+ },
+ {
+  "code": "es-ib",
+  "ine": "04",
+  "name": "Islas Baleares",
+  "say": "Islas Baleares",
+  "zone": "Islas",
+  "similar": [
+   "es-ct",
+   "es-ar",
+   "es-vc"
+  ]
+ },
+ {
+  "code": "es-cn",
+  "ine": "05",
+  "name": "Canarias",
+  "say": "Canarias",
+  "zone": "Islas",
+  "similar": []
+ },
+ {
+  "code": "es-cb",
+  "ine": "06",
+  "name": "Cantabria",
+  "say": "Cantabria",
+  "zone": "Norte",
+  "similar": []
+ },
+ {
+  "code": "es-cl",
+  "ine": "07",
+  "name": "Castilla y León",
+  "say": "Castilla y León",
+  "zone": "Centro",
+  "similar": [
+   "es-cm",
+   "es-md",
+   "es-mc"
+  ]
+ },
+ {
+  "code": "es-cm",
+  "ine": "08",
+  "name": "Castilla-La Mancha",
+  "say": "Castilla La Mancha",
+  "zone": "Centro",
+  "similar": [
+   "es-cl",
+   "es-md"
+  ]
+ },
+ {
+  "code": "es-ct",
+  "ine": "09",
+  "name": "Cataluña",
+  "say": "Cataluña",
+  "zone": "Este",
+  "similar": [
+   "es-ar",
+   "es-ib",
+   "es-vc"
+  ]
+ },
+ {
+  "code": "es-vc",
+  "ine": "10",
+  "name": "Comunidad Valenciana",
+  "say": "Comunidad Valenciana",
+  "zone": "Este",
+  "similar": [
+   "es-ct",
+   "es-ar",
+   "es-ib"
+  ]
+ },
+ {
+  "code": "es-ex",
+  "ine": "11",
+  "name": "Extremadura",
+  "say": "Extremadura",
+  "zone": "Centro",
+  "similar": [
+   "es-an",
+   "es-cn"
+  ]
+ },
+ {
+  "code": "es-ga",
+  "ine": "12",
+  "name": "Galicia",
+  "say": "Galicia",
+  "zone": "Norte",
+  "similar": []
+ },
+ {
+  "code": "es-md",
+  "ine": "13",
+  "name": "Madrid",
+  "say": "Comunidad de Madrid",
+  "zone": "Centro",
+  "similar": [
+   "es-mc",
+   "es-cm",
+   "es-cl"
+  ]
+ },
+ {
+  "code": "es-mc",
+  "ine": "14",
+  "name": "Murcia",
+  "say": "Región de Murcia",
+  "zone": "Este",
+  "similar": [
+   "es-md",
+   "es-cl"
+  ]
+ },
+ {
+  "code": "es-nc",
+  "ine": "15",
+  "name": "Navarra",
+  "say": "Navarra",
+  "zone": "Norte",
+  "similar": []
+ },
+ {
+  "code": "es-pv",
+  "ine": "16",
+  "name": "País Vasco",
+  "say": "País Vasco",
+  "zone": "Norte",
+  "similar": []
+ },
+ {
+  "code": "es-ri",
+  "ine": "17",
+  "name": "La Rioja",
+  "say": "La Rioja",
+  "zone": "Norte",
+  "similar": []
+ },
+ {
+  "code": "es-ce",
+  "ine": "18",
+  "name": "Ceuta",
+  "say": "Ceuta",
+  "zone": "Sur",
+  "similar": [
+   "es-ml",
+   "es-an"
+  ]
+ },
+ {
+  "code": "es-ml",
+  "ine": "19",
+  "name": "Melilla",
+  "say": "Melilla",
+  "zone": "Sur",
+  "similar": [
+   "es-ce",
+   "es-ri"
+  ]
+ }
+]

@@ -14,11 +14,20 @@ export const CONTINENTS = [
 ];
 export const contOf = (id) => CONTINENTS.find((c) => c.id === id);
 
+/** «Galicia está en el norte de España» / «Japón está en Asia». */
+const ZONE = { Norte: 'el norte', Sur: 'el sur', Este: 'el este', Centro: 'el centro', Islas: 'las islas' };
+export function whereIs(c) {
+  if (c.ccaa) return `${c.say} está en ${ZONE[c.sub] || c.sub} de España`;
+  return c.terr ? c.say : `${c.say} está en ${contOf(c.cont).label}`;
+}
+
 export const REGIONS = [
-  { id: 'world', label: 'Todo el mundo', icon: '🌍', test: () => true },
-  ...CONTINENTS.map((c) => ({ ...c, test: (x) => x.cont === c.id, continent: true })),
+  { id: 'world', label: 'Todo el mundo', icon: '🌍', test: (x) => !x.ccaa },
+  ...CONTINENTS.map((c) => ({ ...c, test: (x) => !x.ccaa && x.cont === c.id, continent: true })),
   { id: 'es', label: 'Hablan español', icon: '💬', test: (x) => x.groups.includes('es') },
   { id: 'eu', label: 'Unión Europea', icon: '⭐', test: (x) => x.groups.includes('eu') },
+  // Comunidades y ciudades autónomas: se comportan como un «continente» con sus zonas (Norte, Sur…)
+  { id: 'espana', label: 'España', icon: '🇪🇸', color: 'red', test: (x) => !!x.ccaa, continent: true, place: 'España', hint: 'Comunidades autónomas' },
 ];
 
 export const LEVELS = [
@@ -29,6 +38,9 @@ export const LEVELS = [
 ];
 
 export const region = () => REGIONS.find((r) => r.id === settings.get('region')) || REGIONS[0];
+/** Cómo se llama lo que se adivina: país o comunidad. */
+export const noun = () => (region().id === 'espana' ? 'comunidad' : 'país');
+
 export const level = () => LEVELS.find((l) => l.id === settings.get('level')) || LEVELS[0];
 
 /** Banderas de la zona y nivel actuales (si hay muy pocas, se completan con las siguientes más fáciles). */
@@ -56,6 +68,6 @@ export function distractors(target, n, list = pool()) {
   if (L >= 4) add(target.similar.map((code) => byCode[code]));
   if (L >= 3) add(list.filter((c) => c.sub === target.sub));
   add(list);
-  if (out.length < n) add(COUNTRIES.filter((c) => c.level <= Math.max(L, 2)));
+  if (out.length < n) add(COUNTRIES.filter((c) => !!c.ccaa === !!target.ccaa && c.level <= Math.max(L, 2)));
   return out;
 }
