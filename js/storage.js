@@ -12,6 +12,7 @@ const DEFAULTS = {
   region: 'world',   // zona: world, europa, america, asia, africa, oceania, es, eu
   level: 1,          // 1 fácil · 2 medio · 3 difícil · 4 experto
   stars: {},         // { código de país: nº de sellos }
+  mapMode: 'globe',  // globo o mapa plano en «¿Dónde está?» y en el pasaporte
 };
 
 let state = load();

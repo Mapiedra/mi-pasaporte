@@ -22,12 +22,15 @@ Si una zona tiene pocas banderas en el nivel elegido, se completa con las siguie
 ## Juegos
 1. **¿Qué país es?**: se ve una bandera y se elige el país.
 2. **Escucha y toca**: la voz dice un país y hay que tocar su bandera.
-3. **¿De dónde es?**: ¿de qué continente es la bandera? Si se ha elegido un continente, pregunta
+3. **¿Dónde está?**: se arrastra la bandera hasta su país en un **globo terráqueo** (o en el mapa plano),
+   o se toca el país. Cada acierto deja una banderita clavada. Tras dos fallos, el globo enseña dónde está.
+   En nivel fácil se resalta el continente.
+4. **¿De dónde es?**: ¿de qué continente es la bandera? Si se ha elegido un continente, pregunta
    de qué parte (Balcanes, Caribe, Sudeste Asiático…).
-4. **Puzle**: montar la bandera arrastrando las piezas (o tocando pieza y hueco).
-5. **Parejas**: memoria con banderas.
-6. **Escribe el país**: tocar las letras en orden.
-7. **Mi pasaporte**: todas las banderas por continente, con los sellos ganados.
+5. **Puzle**: montar la bandera arrastrando las piezas (o tocando pieza y hueco).
+6. **Parejas**: memoria con banderas.
+7. **Escribe el país**: tocar las letras en orden.
+8. **Mi pasaporte**: todas las banderas por continente, en lista o en el globo, con los sellos ganados.
 
 Ajustes para adultos: mantener pulsado el engranaje ⚙️ 2 segundos.
 
@@ -38,6 +41,7 @@ Sin compilación: HTML, CSS y JavaScript (módulos ES).
 npm install                    # solo para regenerar datos/imágenes (sharp)
 npm start                      # http://localhost:5174
 npm run data                   # regenera js/countries.js y descarga banderas que falten
+node scripts/build-map.mjs     # regenera data/world.json (contornos para el globo)
 node scripts/make-icons.mjs    # iconos de la app
 node scripts/make-social.mjs   # miniatura para compartir y favicon
 ```
@@ -49,3 +53,7 @@ node scripts/make-social.mjs   # miniatura para compartir y favicon
 ## Créditos
 - Datos de países: [mledoze/countries](https://github.com/mledoze/countries) (licencia ODbL).
 - Banderas: [flag-icons](https://github.com/lipis/flag-icons) (licencia MIT).
+- Contornos del mapa: [Natural Earth](https://www.naturalearthdata.com/) 1:50m (dominio público), vía world-atlas.
+
+El globo y el mapa están hechos a mano con Canvas 2D (`js/globe.js`), sin librerías: proyección ortográfica
+y equirrectangular, giro con el dedo, zoom con pellizco y detección del país tocado.

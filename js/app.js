@@ -11,10 +11,12 @@ import * as memory from './games/memory.js';
 import * as spell from './games/spell.js';
 import * as continent from './games/continent.js';
 import * as passport from './games/passport.js';
+import * as where from './games/where.js';
 
 export const GAMES = [
   { id: 'quiz', title: '¿Qué país es?', say: '¿Qué país es?', icon: '🔤', color: 'blue', mod: quiz, hint: 'Mira la bandera y elige el país' },
   { id: 'listen', title: 'Escucha y toca', say: 'Escucha y toca', icon: '👂', color: 'green', mod: listen, hint: 'Escucha el país y toca su bandera' },
+  { id: 'where', title: '¿Dónde está?', say: '¿Dónde está?', icon: '📍', color: 'green', mod: where, hint: 'Pon la bandera en el globo' },
   { id: 'continent', title: '¿De dónde es?', say: '¿De dónde es?', icon: '🗺️', color: 'amber', mod: continent, hint: 'Di en qué continente está' },
   { id: 'puzzle', title: 'Puzle', say: 'Puzle', icon: '🧩', color: 'purple', mod: puzzle, hint: 'Monta la bandera pieza a pieza' },
   { id: 'memory', title: 'Parejas', say: 'Parejas', icon: '🃏', color: 'teal', mod: memory, hint: 'Busca las banderas iguales' },

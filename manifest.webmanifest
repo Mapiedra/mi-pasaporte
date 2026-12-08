@@ -2,7 +2,7 @@
   "id": "./",
   "name": "Mi Pasaporte · Banderas del mundo",
   "short_name": "Mi Pasaporte",
-  "description": "Juegos con las banderas de todos los países del mundo y voz en español: adivina el país, escucha y toca, ¿de qué continente es?, puzles, parejas y escribir el nombre. Por continentes y niveles. Funciona sin conexión.",
+  "description": "Juegos con las banderas de todos los países del mundo y voz en español: adivina el país, ponla en el globo terráqueo, escucha y toca, ¿de qué continente es?, puzles, parejas y escribir el nombre. Por continentes y niveles. Funciona sin conexión.",
   "lang": "es",
   "dir": "ltr",
   "start_url": "./",
@@ -107,6 +107,13 @@
       "label": "Elige zona, nivel y juego"
     },
     {
+      "src": "assets/screenshots/narrow-where.png",
+      "sizes": "1080x2160",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "¿Dónde está? Pon la bandera en el globo"
+    },
+    {
       "src": "assets/screenshots/narrow-quiz.png",
       "sizes": "1080x2160",
       "type": "image/png",
@@ -119,6 +126,13 @@
       "type": "image/png",
       "form_factor": "narrow",
       "label": "Mi pasaporte: banderas por continente"
+    },
+    {
+      "src": "assets/screenshots/wide-where.png",
+      "sizes": "1280x800",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "El globo terráqueo en la tablet"
     },
     {
       "src": "assets/screenshots/wide-home.png",
@@ -140,6 +154,18 @@
       "name": "¿Qué país es?",
       "short_name": "¿Qué país es?",
       "url": "./#/quiz",
+      "icons": [
+        {
+          "src": "assets/icons/icon-96.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "¿Dónde está?",
+      "short_name": "¿Dónde está?",
+      "url": "./#/where",
       "icons": [
         {
           "src": "assets/icons/icon-96.png",
